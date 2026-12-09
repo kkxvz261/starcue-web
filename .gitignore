@@ -1,0 +1,22 @@
+# 환경 변수 및 민감 정보
+.env
+.env.*
+*.env
+!.env.example
+*.local
+
+# None / Java / Python 공통 빌드, 의존성 산출물
+node_modules/
+target/
+build/
+dist/
+__pycache__/
+*.pyc
+*.venv/
+venv/
+
+# IDE 및 OS 임시 파일
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
