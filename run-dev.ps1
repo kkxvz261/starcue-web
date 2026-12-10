@@ -1,4 +1,4 @@
-## .\run-dev.ps1
+## .\run-dev.ps1 : 환경변수 입력 및 Spring Boot 애플리케이션 실행
 
 Get-Content .env | ForEach-Object {
   if ($_ -match '^\s*([^#][^=]+)=(.*)$') {
