@@ -1,0 +1,24 @@
+package com.starcue.api.StarCueApi.spot.service;
+
+import com.starcue.api.StarCueApi.spot.dto.SpotResponse;
+import com.starcue.api.StarCueApi.spot.repository.SpotRepository;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional(readOnly = true)
+public class SpotService {
+    
+    private final SpotRepository spotRepository;
+
+    public SpotService(SpotRepository spotRepository) {
+        this.spotRepository = spotRepository;
+    }
+
+    public List<SpotResponse> getAllSpots() {
+        return spotRepository.findAll().stream()
+                .map(SpotResponse::from)
+                .toList();
+    }
+}
