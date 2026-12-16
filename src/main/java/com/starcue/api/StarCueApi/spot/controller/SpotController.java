@@ -5,6 +5,7 @@ import com.starcue.api.StarCueApi.spot.service.SpotService;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,6 +21,11 @@ public class SpotController {
     @GetMapping
     public ResponseEntity<List<SpotResponse>> getAllSpots() {
         return ResponseEntity.ok(spotService.getAllSpots());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<SpotResponse> getSpotById(@PathVariable Long id) {
+        return ResponseEntity.ok(spotService.getSpotById(id));
     }
 
 }
