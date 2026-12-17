@@ -5,7 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/spots"
+  url: "{{baseUrl}}/api/spots?region=안덕면"
+  params:
+    - name: region
+      value: 안덕면
+      type: query
   auth: inherit
 
 settings:

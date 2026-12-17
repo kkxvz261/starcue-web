@@ -1,5 +1,6 @@
 package com.starcue.api.StarCueApi.spot.service;
 
+import com.starcue.api.StarCueApi.spot.domain.Spot;
 import com.starcue.api.StarCueApi.spot.dto.SpotResponse;
 import com.starcue.api.StarCueApi.spot.repository.SpotRepository;
 import com.starcue.api.StarCueApi.spot.exception.SpotNotFoundException;
@@ -17,8 +18,13 @@ public class SpotService {
         this.spotRepository = spotRepository;
     }
 
-    public List<SpotResponse> getAllSpots() {
-        return spotRepository.findAll().stream()
+    public List<SpotResponse> getAllSpots(String region) {
+        List<Spot> spots = (region != null && !region.isBlank())
+            ? spotRepository.findByRegionContainingIgnoreCase(region.trim())
+            : spotRepository.findAll();
+        
+        
+        return spots.stream()
                 .map(SpotResponse::from)
                 .toList();
     }

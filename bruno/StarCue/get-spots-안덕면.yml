@@ -1,0 +1,20 @@
+info:
+  name: get-spots-안덕면
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/spots?region=안덕면"
+  params:
+    - name: region
+      value: 안덕면
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
