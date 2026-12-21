@@ -61,4 +61,29 @@ public class Spot {
     public String getMemo() { return memo; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
+
+    public Spot(
+            String name,
+            String region,
+            String address,
+            BigDecimal latitude,
+            BigDecimal longitude,
+            Integer bortleScale,
+            Boolean parkingAvailable,
+            Boolean carCampingAvailable,
+            String memo
+
+    ) {
+        this.name = name;
+        this.region = region;
+        this.address = address;
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.bortleScale = bortleScale;
+        this.parkingAvailable = parkingAvailable;
+        this.carCampingAvailable = carCampingAvailable;
+        this.memo = memo;
+    }
+
 }
+
