@@ -1,20 +1,25 @@
 package com.starcue.api.StarCueApi.spot.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.starcue.api.StarCueApi.spot.domain.Spot;
 import java.math.BigDecimal;
-
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 
 public record SpotCreateRequest(
-        String name,
-        String region,
-        String address,
-        BigDecimal latitude,
-        BigDecimal longitude,
-        Integer bortleScale,
-        @JsonProperty("is_parking_available") Boolean parkingAvailable,
-        @JsonProperty("is_car_camping_available") Boolean carCampingAvailable,
+       @NotBlank @Size(max = 100) String name,
+       @NotBlank @Size(max = 50) String region,
+       @Size(max = 255) String address,
+       @NotNull @DecimalMin("-90.0") BigDecimal latitude,
+       @NotNull @DecimalMin("-180.0") BigDecimal longitude,
+       @NotNull @Min(1) @Max(9) Integer bortleScale,
+       @NotNull Boolean parkingAvailable,
+       @NotNull Boolean carCampingAvailable,
         String memo
 ) {
 

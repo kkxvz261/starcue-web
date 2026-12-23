@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestBody;
+import jakarta.validation.Valid;
 
 
 @RestController
@@ -37,7 +38,7 @@ public class SpotController {
     }
 
     @PostMapping
-    public ResponseEntity<SpotResponse> createSpot(@RequestBody SpotCreateRequest request) {
+    public ResponseEntity<SpotResponse> createSpot(@Valid @RequestBody SpotCreateRequest request) {
         SpotResponse created = spotService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
