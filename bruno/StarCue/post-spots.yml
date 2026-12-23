@@ -1,0 +1,30 @@
+info:
+  name: post-spots
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/spots"
+  body:
+    type: json
+    data: |-
+      {
+        "name" : "여수 성두방파제 인근 공터",
+        "region" : "전남 여수시 돌산읍",
+        "address" : "전라남도 여수시 돌산읍 성두리 일원",
+        "latitude" : 34.6125,
+        "longitude" : 127.7782,
+        "bortleScale" : "abc",
+        "parkingAvailable" : yes,
+        "carCampingAvailable" : false,
+        "memo : "테스트 등록용 스팟"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
