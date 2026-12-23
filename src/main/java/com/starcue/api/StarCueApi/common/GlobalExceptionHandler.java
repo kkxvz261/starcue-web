@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -54,6 +55,20 @@ public class GlobalExceptionHandler {
         ) {
             ErrorResponse body = ErrorResponse.of(HttpStatus.BAD_REQUEST,
                 "Malformed JSON request body",
+                request.getRequestURI()
+            );
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+        }
+
+        @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+        public ResponseEntity<ErrorResponse> handleTypeMismatch(
+            MethodArgumentTypeMismatchException ex,
+            HttpServletRequest request
+        ) {
+            String message = ex.getName() + ": invalid value '" + ex.getValue() + "'";
+            ErrorResponse body = ErrorResponse.of(
+                HttpStatus.BAD_REQUEST,
+                message,
                 request.getRequestURI()
             );
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);

@@ -19,7 +19,7 @@ public class SpotService {
         this.spotRepository = spotRepository;
     }
 
-    public List<SpotResponse> getAllSpots(String region) {
+/*     public List<SpotResponse> getAllSpots(String region) {
         List<Spot> spots = (region != null && !region.isBlank())
             ? spotRepository.findByRegionContainingIgnoreCase(region.trim())
             : spotRepository.findAll();
@@ -28,6 +28,17 @@ public class SpotService {
         return spots.stream()
                 .map(SpotResponse::from)
                 .toList();
+    }
+*/
+
+    public List<SpotResponse> getAllSpots(String region) {
+        List<Spot> spots = (region == null || region.isBlank())
+        ? spotRepository.findAllByOrderByIdDesc()
+        : spotRepository.findByRegionContainingIgnoreCaseOrderByIdDesc(region.trim());
+
+        return spots.stream()
+            .map(SpotResponse::from) // 기존 DTO 변환 메서드명에 맞게 조정
+            .toList();
     }
 
     public SpotResponse getSpotById(Long id) {
