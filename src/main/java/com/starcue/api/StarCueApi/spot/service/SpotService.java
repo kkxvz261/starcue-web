@@ -4,6 +4,7 @@ import com.starcue.api.StarCueApi.spot.domain.Spot;
 import com.starcue.api.StarCueApi.spot.dto.SpotResponse;
 import com.starcue.api.StarCueApi.spot.repository.SpotRepository;
 import com.starcue.api.StarCueApi.spot.exception.SpotNotFoundException;
+import com.starcue.api.StarCueApi.spot.dto.SpotCreateRequest;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,6 +34,13 @@ public class SpotService {
         return spotRepository.findById(id)
         .map(SpotResponse::from)
         .orElseThrow(() -> new SpotNotFoundException("Spot not found: id=" + id));
+    }
+
+    @Transactional
+    public SpotResponse create(SpotCreateRequest request) {
+        Spot spot = Spot.from(request); // 또는 new Spot(...) / builder
+        Spot saved = spotRepository.save(spot);
+        return SpotResponse.from(saved);
     }
 
 }

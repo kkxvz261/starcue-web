@@ -1,5 +1,6 @@
 package com.starcue.api.StarCueApi.spot.domain;
 
+import com.starcue.api.StarCueApi.spot.dto.SpotCreateRequest;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -83,6 +84,20 @@ public class Spot {
         this.parkingAvailable = parkingAvailable;
         this.carCampingAvailable = carCampingAvailable;
         this.memo = memo;
+    }
+
+    public static Spot from(SpotCreateRequest request) {
+        return new Spot(
+            request.name(),
+            request.region(),
+            request.address(),
+            request.latitude(),
+            request.longitude(),
+            request.bortleScale(),
+            request.parkingAvailable(),
+            request.carCampingAvailable(),
+            request.memo()
+        );
     }
 
 }
